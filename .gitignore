@@ -1,0 +1,21 @@
+# Кэш Питона
+__pycashe__/
+*.pyc
+*.pyo
+*.pyd
+
+# DB
+*.DB
+*.sqlite
+*.sqlite3
+
+# Sys
+.DB_Store
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+
+# Настройки VS Code
+.vscode/
