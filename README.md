@@ -34,5 +34,12 @@ docker volume create shorturl_data
 
 ### 2. Запуск готовых образов из Docker Hub
 ```bash
-docker run -d -p 8000:80 -v todo_data:/app/data <ваш_логин_hub>/todo-service:latest
-docker run -d -p 8001:80 -v shorturl_data:/app/data <ваш_логин_hub>/shorturl-service:latest
+docker run -d -p 8000:80 -v todo_data:/app/data savelena2012/todo-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data savelena2012/shorturl-service:latest
+```
+
+### 3. Документация Swagger доступна по адресам
+```bash
+ToDo-сервис: `http://localhost:8000/docs`
+Сервис сокращения ссылок: `http://localhost:8001/docs`
+```
