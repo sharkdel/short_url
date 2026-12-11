@@ -1,12 +1,38 @@
-# install:
+# Два микросервиса на базе FastAPI
 
-`pip install fastapi uvicorn`
+Два микросервиса на базе FastAPI с хранением данных в SQLite и упаковкой в Docker с использованием именованных томов.
 
-# run:
+## Структура проекта
+- `ToDo-service/` — реализует CRUD-операции для списка задач с хранением данных в SQLite.
+- `url_shortener/` — создаёт короткие ссылки для длинных URL, перенаправляет по короткому идентификатору и предоставляет информацию о ссылке с хранением данных в SQLite.
 
-`uvicorn main:app --reload `
+## Локальный запуск (без Docker)
 
-# Docker
+### 1. ToDo-сервис
+```bash
+cd ToDo-service
+pip install -r requirements.txt
+uvicorn main:app --port 8000 --reload
+```
+Документация Swagger: `http://127.0.0`
 
-`docker build -t url-shortener.`
-`docker run -p 8000:8000 --name url-app url-shortener docker ps - должен быть запущенный контейнер Перейти по ссылке с проектом:` http://127.0.0.1:8000/
+### 2. Сервис сокращения ссылок
+```bash
+cd url_shortener
+pip install -r requirements.txt
+uvicorn main:app --port 8001 --reload
+```
+Документация Swagger: `http://127.0.0`
+
+## Запуск через Docker
+
+### 1. Создание именованных томов
+```bash
+docker volume create todo_data
+docker volume create shorturl_data
+```
+
+### 2. Запуск готовых образов из Docker Hub
+```bash
+docker run -d -p 8000:80 -v todo_data:/app/data <ваш_логин_hub>/todo-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data <ваш_логин_hub>/shorturl-service:latest

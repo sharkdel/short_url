@@ -1,16 +1,19 @@
 # Кэш Питона
-__pycashe__/
+__pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# DB
+# Базы данных и папка с данными
+data/
+*.db
 *.DB
 *.sqlite
 *.sqlite3
 
-# Sys
-.DB_Store
+# Системные файлы macOS / Windows
+.DS_Store
+Thumbs.db
 
 # Виртуальное окружение
 venv/
